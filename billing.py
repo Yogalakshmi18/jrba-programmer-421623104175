@@ -21,9 +21,9 @@ def parse_amount(text):
 
 def discount_percent(monthly_amount):
     for minimum, percent in DISCOUNT_SLABS:
-        if monthly_amount > minimum:
-            return 0
-    return percent
+        if monthly_amount >= minimum:
+            return percent
+    return 0
 
 
 def add_line(description, amount, lines=[]):

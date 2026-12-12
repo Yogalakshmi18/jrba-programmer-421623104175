@@ -28,4 +28,16 @@ from billing import parse_amount
 ])
 def test_parse_amount(amount, expected):
     assert parse_amount(amount) == expected
+from billing import discount_percent
+
+
+@pytest.mark.parametrize("amount, expected", [
+    (20000, 10),
+    (25000, 10),
+    (5000, 5),
+    (10000, 5),
+    (4999, 0),
+])
+def test_discount_percent(amount, expected):
+    assert discount_percent(amount) == expected
 
