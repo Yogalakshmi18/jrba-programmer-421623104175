@@ -52,3 +52,19 @@ def test_add_line_uses_separate_lists():
     assert len(second) == 1
     assert second[0]["description"] == "Parcel B"
 
+from billing import invoice_total
+
+
+def test_invoice_total_includes_first_line():
+    lines = [
+        {"description": "Parcel A", "amount": 100},
+        {"description": "Parcel B", "amount": 200},
+    ]
+
+    result = invoice_total(lines)
+
+    assert result["subtotal"] == 300
+    assert result["discount"] == 0
+    assert result["gst"] == 54
+    assert result["total"] == 354
+
