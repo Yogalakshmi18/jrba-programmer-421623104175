@@ -1,13 +1,11 @@
-
 import math
 
 GST_PERCENT = 18
 VOLUMETRIC_DIVISOR = 5000
 DISCOUNT_SLABS = [(20000, 10), (5000, 5)]
 
-
 def round_up_kg(weight_kg):
-    kg = int(weight_kg)
+    kg = math.ceil(weight_kg)
     return max(kg, 1)
 
 
