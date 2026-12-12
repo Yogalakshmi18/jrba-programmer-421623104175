@@ -25,8 +25,9 @@ def discount_percent(monthly_amount):
             return percent
     return 0
 
-
-def add_line(description, amount, lines=[]):
+def add_line(description, amount, lines=None):
+    if lines is None:
+        lines = []
     lines.append({"description": description, "amount": amount})
     return lines
 

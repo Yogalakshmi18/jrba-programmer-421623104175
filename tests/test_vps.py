@@ -41,3 +41,14 @@ from billing import discount_percent
 def test_discount_percent(amount, expected):
     assert discount_percent(amount) == expected
 
+from billing import add_line
+
+
+def test_add_line_uses_separate_lists():
+    first = add_line("Parcel A", 100)
+    second = add_line("Parcel B", 200)
+
+    assert len(first) == 1
+    assert len(second) == 1
+    assert second[0]["description"] == "Parcel B"
+
