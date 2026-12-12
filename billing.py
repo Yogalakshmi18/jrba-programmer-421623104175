@@ -11,7 +11,8 @@ def round_up_kg(weight_kg):
 
 def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
     volumetric = length_cm * width_cm * height_cm / VOLUMETRIC_DIVISOR
-    return round_up_kg(min(actual_kg, volumetric))
+    return round_up_kg(max(actual_kg, volumetric))
+
 
 
 def parse_amount(text):
